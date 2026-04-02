@@ -20,10 +20,20 @@
                 new Product { Id=8, Name="Novel", Category="Books", Price=20, Stock=60 },
                 new Product { Id=9, Name="Headphones", Category="Electronics", Price=150, Stock=40 },
                 new Product { Id=10, Name="Jacket", Category="Clothing", Price=120, Stock=15 }
-            }; 
+            };
             #endregion
 
+            #region Task01
+            //Task 01 : Smart Product Search
 
+            ProductService.Print(ProductService.SearchProducts(catalog, p => p.Category == "Electronics"),"--- Electronics ---");
+
+            ProductService.Print(ProductService.SearchProducts(catalog, p => p.Price < 50),"--- Under $50 ---");
+
+            ProductService.Print(ProductService.SearchProducts(catalog, p => p.Stock > 0),"--- In Stock ---");
+
+            ProductService.Print(ProductService.SearchProducts(catalog, p => p.Category == "Clothing" && p.Price < 100),"--- Clothing Under $100 ---");
+            #endregion
         }
     }
 }
