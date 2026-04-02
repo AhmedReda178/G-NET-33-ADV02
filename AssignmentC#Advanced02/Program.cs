@@ -34,6 +34,50 @@
 
             ProductService.Print(ProductService.SearchProducts(catalog, p => p.Category == "Clothing" && p.Price < 100),"--- Clothing Under $100 ---");
             #endregion
+
+            #region Task 03 : Custom Report Generator
+
+            #region Task 3.1  Print Reports 
+
+            Console.WriteLine("\n--- Short Report ---\n");
+            ProductService.PrintReport(catalog, p => Console.WriteLine($"{p.Name} - ${p.Price}"));
+
+            Console.WriteLine("\n--- Detailed Report ---\n");
+            ProductService.PrintReport(catalog, p => Console.WriteLine($"[{p.Category}] {p.Name} | Price: ${p.Price} | Stock: {p.Stock}"));
+            #endregion
+
+            #region Task 3.2. Transform Products 
+            Console.WriteLine("\n--- Summary List ---\n");
+
+            var summary = ProductService.TransformProducts(catalog, p => $"{p.Name} (${p.Price})");
+            foreach (var item in summary)
+            {
+                Console.WriteLine(item);
+            }
+
+            Console.WriteLine("\n--- Price Labels ---\n");
+
+            var labels = ProductService.TransformProducts(catalog,p => $"{p.Name}: {(p.Price > 100 ? "Expensive!" : "Affordable")}");
+            foreach (var item in labels)
+            {
+                Console.WriteLine(item);
+            }
+
+            #endregion
+
+            #region Task 3.3. Filter Products  
+            Console.WriteLine("\n--- Low-Stock Alert ---\n");
+
+            var lowStock = ProductService.FilterProducts(catalog, p => p.Stock < 20);
+
+            foreach (var p in lowStock)
+            {
+                Console.WriteLine($"[LOW STOCK] {p.Name}: only {p.Stock} left!");
+            }
+
+            Console.ReadLine();
+            #endregion
+            #endregion
         }
     }
 }
